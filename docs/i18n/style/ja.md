@@ -148,9 +148,14 @@ fragment has.
    - Sleep timer toast: `スリープタイマー`, the action (`電源オフ`, `再生停止`), `まであと`, the
      time, so it reads `電源オフまであと15分`.
 
-Some orders cannot be fixed from the string alone: `MYVOLUMIO.TOS_AGREE` (`に同意します`)
-and `MYVOLUMIO.LOGIN_WITH` / `SIGNUP_WITH` (`でログイン`, `で登録`) need the link or service
-name first, and the code still puts it after. Keep those fragments as they are.
+4. **Place the value with a placeholder** where the string has one. `MYVOLUMIO.TOS_AGREE`
+   and `MYVOLUMIO.LOGIN_WITH` take `{{terms}}` and `{{service}}` for the link and the
+   service name: `{{terms}}に同意します`, `{{service}}でログイン`. Copy the placeholder
+   exactly, once. An interface that predates it drops the placeholder and shows the
+   fragment alone, as before.
+
+`MYVOLUMIO.SIGNUP_WITH` (`で登録`) still gets the service name after it, so its order
+cannot be fixed from the string. Keep it as it is.
 
 ## Glossary (one word per concept)
 
